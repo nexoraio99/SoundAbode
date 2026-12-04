@@ -81,7 +81,9 @@ function mergePosts(official, remote) {
   for (const p of official) if (p?.slug) bySlug.set(p.slug, p);
   for (const p of remote) {
     if (!p?.slug || !p?.title) continue;
-    bySlug.set(p.slug, { ...(bySlug.get(p.slug) || {}), ...p });
+    // Empty strings from the CMS form must not wipe the built-in post's SEO values.
+    const filled = Object.fromEntries(Object.entries(p).filter(([, v]) => v !== '' && v != null));
+    bySlug.set(p.slug, { ...(bySlug.get(p.slug) || {}), ...filled });
   }
   return [...bySlug.values()]
     .filter((p) => !p.noIndex && p.status !== 'draft')

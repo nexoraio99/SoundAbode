@@ -653,6 +653,19 @@ const blogPostSchema = new mongoose.Schema({
   isFeatured: { type: Boolean, default: false },
   tags: [{ type: String }],
   publishedAt: { type: String, default: () => new Date().toISOString() },
+  // SEO fields set in the CMS editor. No defaults: a post saved without them keeps
+  // them unset, so the site falls back to the built-in post's values.
+  updatedAt: { type: String },
+  metaTitle: { type: String },
+  metaDescription: { type: String },
+  focusKeyword: { type: String },
+  canonicalUrl: { type: String },
+  ogTitle: { type: String },
+  ogDescription: { type: String },
+  ogImage: { type: String },
+  twitterCard: { type: String },
+  noIndex: { type: Boolean },
+  schemaType: { type: String },
 });
 
 const studentSchema = new mongoose.Schema({
