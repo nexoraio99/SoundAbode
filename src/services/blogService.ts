@@ -134,15 +134,19 @@ export class BlogService {
       post.metaImage ||
       'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1200&auto=format&fit=crop';
     const ogImage = post.ogImage || post.metaImage || coverImage;
-    const focusKeyword = post.focusKeyword || post.targetKeyword || '';
+
+    // The API's copies of the built-in posts carry no SEO fields. Fill the gaps from
+    // the matching built-in post so the app's <title>/description match the static
+    // HTML written by scripts/prerender.mjs (which merges the same way).
+    const official = OFFICIAL_BLOG_POSTS.find((p) => p.id === id || p.slug === slug);
+    const focusKeyword = post.focusKeyword || post.targetKeyword || official?.focusKeyword || '';
+    const metaTitle = post.metaTitle || official?.metaTitle;
+    const metaDescription = post.metaDescription || official?.metaDescription;
 
     let content = post.content || '';
     // If content is missing, recover from OFFICIAL_BLOG_POSTS
-    if (!content || content.trim().length < 20) {
-      const official = OFFICIAL_BLOG_POSTS.find((p) => p.id === id || p.slug === slug);
-      if (official && official.content) {
-        content = official.content;
-      }
+    if ((!content || content.trim().length < 20) && official?.content) {
+      content = official.content;
     }
 
     content = formatPostContent(content);
@@ -158,6 +162,9 @@ export class BlogService {
       coverImage,
       ogImage,
       focusKeyword,
+      ...(metaTitle ? { metaTitle } : {}),
+      ...(metaDescription ? { metaDescription } : {}),
+      tags: post.tags?.length ? post.tags : official?.tags,
       publishedAt: post.publishedAt || '2026-08-01',
       readTimeMinutes: post.readTimeMinutes || 6,
       author: {
