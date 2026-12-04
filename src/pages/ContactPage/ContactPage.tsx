@@ -4,6 +4,7 @@ import Footer from '../../components/common/Footer';
 import Navbar from '../../components/common/Navbar';
 import SEO from '../../components/common/SEO';
 import { InquiryService } from '../../services/inquiryService';
+import { PAGE_SEO } from '../../data/site';
 
 interface ContactPageProps {
   onNavigateHome?: () => void;
@@ -107,8 +108,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome }) => {
   return (
     <div className={styles.pageContainer}>
       <SEO
-        title="Contact Soundabode | DJ & Sound Engineering School Pune"
-        description="Contact our audio engineering school in Pune. Join the top DJ academy in India to learn music production and DJing. Book your free studio demo now."
+        title={PAGE_SEO.contact.title}
+        description={PAGE_SEO.contact.description}
         keywords="Soundabode contact, DJ academy Pune, music production courses, audio engineering classes, Soundabode Pune, Soundabode contact number, music school Pune"
         canonical="https://soundabode.com/contact"
         schema={contactSchema}

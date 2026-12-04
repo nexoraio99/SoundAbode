@@ -4,6 +4,7 @@ import Navbar from '../../components/common/Navbar';
 import Footer from '../../components/common/Footer';
 import SoundabodeLiveConsole from '../../components/common/SoundabodeLiveConsole';
 import SEO from '../../components/common/SEO';
+import { PAGE_SEO } from '../../data/site';
 
 export interface TryNowPageProps {
   onNavigateHome?: () => void;
@@ -222,8 +223,8 @@ export const TryNowPage: React.FC<TryNowPageProps> = ({ onNavigateHome }) => {
   return (
     <div className={styles.pageWrapper}>
       <SEO
-        title="Interactive DJ Console & Rekordbox Simulator | Soundabode"
-        description="Try Soundabode's interactive DJ console and Rekordbox trial simulator. Test your DJing and track mixing skills live online in your browser."
+        title={PAGE_SEO['try-now'].title}
+        description={PAGE_SEO['try-now'].description}
         keywords="Virtual DJ Console, Rekordbox Trial, Online DJ Mixer, Interactive DJ Simulator, Soundabode Console"
         canonical="https://soundabode.com/try-now"
         schema={tryNowSchema}

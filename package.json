@@ -7,8 +7,9 @@
     "dev": "vite",
     "server": "node server/index.js",
     "dev:backend": "node server/index.js",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "build": "tsc && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

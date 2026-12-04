@@ -3,6 +3,7 @@ import styles from './AboutPage.module.css';
 import Navbar from '../../components/common/Navbar';
 import Footer from '../../components/common/Footer';
 import SEO from '../../components/common/SEO';
+import { PAGE_SEO } from '../../data/site';
 
 export interface AboutPageProps {
   onNavigateHome?: () => void;
@@ -19,7 +20,7 @@ const aboutSchema = {
     '@type': 'EducationalOrganization',
     name: 'Soundabode',
     url: 'https://soundabode.com/',
-    logo: 'https://soundabode.com/Assets/og-soundabode-cover.jpg',
+    logo: 'https://soundabode.com/favicon-512x512.png',
     description:
       'Soundabode is India’s most practical academy for Music Production, DJing & Audio Engineering with industry-grade studios and real-world training.',
     address: {
@@ -145,8 +146,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome }) => {
   return (
     <div className={styles.pageContainer}>
       <SEO
-        title="Best Music Production School India | About Soundabode Pune"
-        description="Meet the mentors at Soundabode India. Premier audio engineering school and music producer course online provider for rising artists."
+        title={PAGE_SEO.about.title}
+        description={PAGE_SEO.about.description}
         keywords="Soundabode, Music Production Academy Pune, DJ School India, Audio Engineering Courses, EDM Production Classes, Film Scoring India, Ableton Live Training"
         canonical="https://soundabode.com/about"
         schema={aboutSchema}

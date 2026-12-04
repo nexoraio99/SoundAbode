@@ -200,6 +200,7 @@ export const AdmissionPage: React.FC<AdmissionPageProps> = ({ formType, onNaviga
         description="Official DJ & Music Production Enrolment Agreement & Admission Form for Soundabode Pune. Select your course level, review terms, and submit your enrolment agreement."
         keywords={`Soundabode Admission, ${formType} Course Enrolment, Music School Registration, Soundabode Pune`}
         canonical={`https://soundabode.com/admission-${formType.toLowerCase()}`}
+        noindex
         schema={admissionSchema}
       />
       <Navbar />

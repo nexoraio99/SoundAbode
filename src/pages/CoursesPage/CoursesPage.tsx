@@ -4,6 +4,7 @@ import Navbar from '../../components/common/Navbar';
 import Footer from '../../components/common/Footer';
 import AnimatedCounter from '../../components/common/AnimatedCounter';
 import SEO from '../../components/common/SEO';
+import { PAGE_SEO } from '../../data/site';
 
 interface CoursesPageProps {
   onNavigateHome?: () => void;
@@ -133,6 +134,16 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
     setOpenFaqIndex(openFaqIndex === idx ? null : idx);
   };
 
+  // Real <a href> inside each clickable card so search engines can follow the link.
+  // A plain click is handled by the card's onClick; Cmd/Ctrl-click opens a new tab.
+  const keepCardNavigation = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) {
+      e.stopPropagation();
+      return;
+    }
+    e.preventDefault();
+  };
+
   const navigateToRoute = (path: string) => {
     window.history.pushState({}, '', path);
     window.dispatchEvent(new Event('popstate'));
@@ -165,8 +176,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
   return (
     <div className={styles.pageContainer}>
       <SEO
-        title="Music Production & DJ Courses Pune | Soundabode Academy"
-        description="Explore professional DJ training, audio engineering diplomas, and Ableton Live electronic music production courses at Soundabode Pune."
+        title={PAGE_SEO.courses.title}
+        description={PAGE_SEO.courses.description}
         keywords="Soundabode, DJ Academy India, Music Production Courses Pune, Ableton Live Training, Audio Engineering Diploma, Learn DJ Online"
         canonical="https://soundabode.com/courses"
         schema={jsonLdSchema}
@@ -335,8 +346,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/music-production/beginner-course')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/music-production/beginner-course'))}
+                  onClick={() => navigateToRoute('/courses/beginner-course')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/beginner-course'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">1</div>
                   <div className={styles.levelContent}>
@@ -347,7 +358,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Build your foundation.</strong> Learn Ableton Live 11, music theory, beat-making, sampling, and song structure. Create your first track and understand the full production workflow.
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 1</span>
+                      <a href="/courses/beginner-course" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 1</a>
                       <span>3 months</span>
                     </div>
                   </div>
@@ -358,8 +369,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/music-production/intermediate-course')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/music-production/intermediate-course'))}
+                  onClick={() => navigateToRoute('/courses/intermediate-course')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/intermediate-course'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">2</div>
                   <div className={styles.levelContent}>
@@ -370,7 +381,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Go deeper into sound design and production.</strong> Master advanced arrangement, layering, and creative plug-ins like Serum, Massive, and Arturia.
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 2</span>
+                      <a href="/courses/intermediate-course" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 2</a>
                       <span>3 months</span>
                     </div>
                   </div>
@@ -381,8 +392,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/music-production/audio-engineering-diploma')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/music-production/audio-engineering-diploma'))}
+                  onClick={() => navigateToRoute('/courses/audio-engineering-diploma')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/audio-engineering-diploma'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">3</div>
                   <div className={styles.levelContent}>
@@ -393,7 +404,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Engineer the sound you imagine.</strong> Train on studio-grade synths, modular setups, and Kontakt instruments.
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 3</span>
+                      <a href="/courses/audio-engineering-diploma" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 3</a>
                       <span>3 months</span>
                     </div>
                   </div>
@@ -404,8 +415,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/music-production/mixing-mastering-course')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/music-production/mixing-mastering-course'))}
+                  onClick={() => navigateToRoute('/courses/mixing-mastering-course')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/mixing-mastering-course'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">4</div>
                   <div className={styles.levelContent}>
@@ -416,7 +427,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Finish like a professional.</strong> Perfect your tracks with Ozone, Waves, and RX7.
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 4</span>
+                      <a href="/courses/mixing-mastering-course" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 4</a>
                       <span>3 + 1 months internship</span>
                     </div>
                   </div>
@@ -466,8 +477,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/dj-training/basic-dj-course')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/dj-training/basic-dj-course'))}
+                  onClick={() => navigateToRoute('/courses/basic-dj-course')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/basic-dj-course'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">1</div>
                   <div className={styles.levelContent}>
@@ -476,7 +487,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Build your foundation in DJing:</strong> beatmatching, EQing, track structuring, and your first live set.
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 1</span>
+                      <a href="/courses/basic-dj-course" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 1</a>
                       <span>2 months · ₹35,000</span>
                     </div>
                   </div>
@@ -487,8 +498,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/dj-training/pro-dj-course')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/dj-training/pro-dj-course'))}
+                  onClick={() => navigateToRoute('/courses/pro-dj-course')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/pro-dj-course'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">2</div>
                   <div className={styles.levelContent}>
@@ -497,7 +508,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Advanced mixing, harmonic blending and digital DJ setups.</strong>
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 2</span>
+                      <a href="/courses/pro-dj-course" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 2</a>
                       <span>4 months · ₹60,000</span>
                     </div>
                   </div>
@@ -508,8 +519,8 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                   className={styles.levelCard}
                   role="button"
                   tabIndex={0}
-                  onClick={() => navigateToRoute('/courses/dj-training/advanced-dj-performance')}
-                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/dj-training/advanced-dj-performance'))}
+                  onClick={() => navigateToRoute('/courses/advanced-dj-performance')}
+                  onKeyDown={(e) => handleKeyDown(e, () => navigateToRoute('/courses/advanced-dj-performance'))}
                 >
                   <div className={styles.levelBadge} aria-hidden="true">3</div>
                   <div className={styles.levelContent}>
@@ -518,7 +529,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigateHome }) => {
                       <strong>Artist profile, mixtapes and gig strategy.</strong>
                     </p>
                     <div className={styles.levelMetaRow}>
-                      <span className={styles.levelLink}>Explore Level 3</span>
+                      <a href="/courses/advanced-dj-performance" className={styles.levelLink} onClick={keepCardNavigation}>Explore Level 3</a>
                       <span>Mentored · Included</span>
                     </div>
                   </div>

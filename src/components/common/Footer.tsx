@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
             <ul>
               <li><a href="/courses?tab=emp">Music Production</a></li>
               <li><a href="/courses?tab=dj">DJ Performance</a></li>
-              <li><a href="/courses/music-production/audio-engineering-diploma">Sound Engineering</a></li>
+              <li><a href="/courses/audio-engineering-diploma">Sound Engineering</a></li>
             </ul>
           </div>
 

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { SITE } from '../../data/site';
 
 export interface SEOProps {
   title: string;
@@ -66,7 +67,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'Soundabode Academy');
     setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN');
 
-    const defaultOgImage = 'https://soundabode.com/Assets/og-soundabode-cover.jpg';
+    const defaultOgImage = SITE.ogImage;
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage || defaultOgImage);
 
     if (canonical) {

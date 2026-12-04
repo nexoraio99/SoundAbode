@@ -10,6 +10,10 @@ import StudioSetupSection from './components/sections/StudioSetupSection';
 import WhyChooseSoundabodeSection from './components/sections/WhyChooseSoundabodeSection';
 import FaqSection from './components/sections/FaqSection';
 import SEO from './components/common/SEO';
+import { PAGE_SEO, homeSchema } from './data/site';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
+
+const HOME_SCHEMA = homeSchema();
 import { PolicyType } from './pages/PolicyPages/PolicyPage';
 import { captureFirstTouchAttribution } from './utils/attribution';
 import { useContentGuard } from './hooks/useContentGuard';
@@ -40,7 +44,8 @@ type RoutePage =
   | 'shipping-policy'
   | 'admission-dj'
   | 'admission-emp'
-  | 'try-now';
+  | 'try-now'
+  | 'not-found';
 
 const getRouteFromLocation = (): { page: RoutePage; slug?: string } => {
   const path = window.location.pathname.toLowerCase().replace(/\/$/, '');
@@ -67,7 +72,9 @@ const getRouteFromLocation = (): { page: RoutePage; slug?: string } => {
     return { page: 'course-detail', slug };
   }
   if (path === '/courses' || hash === '#courses') return { page: 'courses' };
-  return { page: 'home' };
+  // Unknown paths get a real "not found" page (served by Cloudflare with a 404 status
+  // via dist/404.html) instead of a duplicate of the homepage.
+  return path === '' || path === '/index.html' ? { page: 'home' } : { page: 'not-found' };
 };
 
 export const App: React.FC = () => {
@@ -304,34 +311,15 @@ export const App: React.FC = () => {
               <CoursesPage onNavigateHome={() => navigateTo('home')} />
             ) : currentRoute.page === 'try-now' ? (
               <TryNowPage onNavigateHome={() => navigateTo('home')} />
+            ) : currentRoute.page === 'not-found' ? (
+              <NotFoundPage />
             ) : (
               <>
                 <SEO
-                  title="Best Music Production & DJ School India | Soundabode Pune"
-                  description="Soundabode is India’s most practical music academy offering certified Ableton Live Music Production, DJ Training, Audio Engineering, Film Scoring and Sound Design programs in Pune."
-                  keywords="Soundabode, Music Production Academy Pune, DJ School India, Audio Engineering Courses, EDM Production Classes, Film Scoring India, Ableton Live Training"
+                  title={PAGE_SEO.home.title}
+                  description={PAGE_SEO.home.description}
                   canonical="https://soundabode.com/"
-                  schema={{
-                    '@context': 'https://schema.org',
-                    '@type': 'EducationalOrganization',
-                    name: 'Soundabode',
-                    url: 'https://soundabode.com/',
-                    logo: 'https://soundabode.com/Assets/og-soundabode-cover.jpg',
-                    description: 'Soundabode is India’s most practical academy for Music Production, DJing & Audio Engineering with industry-grade studios and real-world training.',
-                    address: {
-                      '@type': 'PostalAddress',
-                      streetAddress: 'Shop No. 218, 2nd Floor, Vision 9 Mall, Kunal Icon Road, Pimple Saudagar',
-                      addressLocality: 'Pune',
-                      addressRegion: 'Maharashtra',
-                      postalCode: '411017',
-                      addressCountry: 'IN',
-                    },
-                    sameAs: [
-                      'https://www.instagram.com/soundabode',
-                      'https://www.facebook.com/soundabode',
-                      'https://www.youtube.com/@soundabode',
-                    ],
-                  }}
+                  schema={HOME_SCHEMA}
                 />
                 <TwoPanelHero />
                 <div className="deferRender">

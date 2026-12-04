@@ -3,6 +3,7 @@ import styles from './PolicyPage.module.css';
 import Navbar from '../../components/common/Navbar';
 import Footer from '../../components/common/Footer';
 import SEO from '../../components/common/SEO';
+import { PAGE_SEO } from '../../data/site';
 
 export type PolicyType = 'terms' | 'privacy' | 'refund' | 'shipping';
 
@@ -43,18 +44,18 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
     }
   };
 
-  const policyTitles: Record<PolicyType, string> = {
-    terms: 'Terms and Conditions | Soundabode Academy',
-    privacy: 'Privacy Policy | Soundabode Academy',
-    refund: 'Cancellation & Refund Policy | Soundabode Academy',
-    shipping: 'Shipping & Delivery Policy | Soundabode Academy',
-  };
+  const policyPageSeo = {
+    terms: PAGE_SEO.terms,
+    privacy: PAGE_SEO.privacy,
+    refund: PAGE_SEO['refund-policy'],
+    shipping: PAGE_SEO['shipping-policy'],
+  }[activePolicy];
 
   return (
     <div className={styles.pageWrapper}>
       <SEO
-        title={policyTitles[activePolicy]}
-        description={`Read the official ${activePolicy} policy documentation for Soundabode Music Production & DJ Academy in Pune.`}
+        title={policyPageSeo.title}
+        description={policyPageSeo.description}
         canonical={`https://soundabode.com/${activePolicy === 'terms' ? 'terms' : activePolicy === 'privacy' ? 'privacy' : activePolicy === 'refund' ? 'refund-policy' : 'shipping-policy'}`}
       />
       <Navbar

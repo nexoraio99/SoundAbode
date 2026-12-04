@@ -6,6 +6,10 @@ import SEO from '../../components/common/SEO';
 import { BlogService } from '../../services/blogService';
 import { BlogPost } from '../../types/blog';
 import { safeImageUrl, sanitizeHtml } from '../../utils/security';
+import { PAGE_SEO } from '../../data/site';
+
+// The CMS meta title often already ends in "| Soundabode"; don't append the brand twice.
+const blogTitle = (t: string) => (/soundabode/i.test(t) ? t : `${t} | Soundabode Blog`);
 
 interface BlogPageProps {
   onNavigateHome?: () => void;
@@ -133,7 +137,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, articleSlug 
     return (
       <div className={styles.pageContainer}>
         <SEO
-          title={selectedPost ? `${selectedPost.metaTitle || selectedPost.title} | Soundabode Blog` : 'Article not found | Soundabode Blog'}
+          title={selectedPost ? blogTitle(selectedPost.metaTitle || selectedPost.title) : 'Article not found | Soundabode Blog'}
           description={selectedPost?.metaDescription || selectedPost?.excerpt || 'The requested Soundabode blog article is unavailable.'}
           keywords={selectedPost?.focusKeyword || 'Soundabode Blog'}
           canonical={selectedPost ? selectedPost.canonicalUrl || `https://soundabode.com/blog/${selectedPost.slug}` : `https://soundabode.com/blog/${articleSlug}`}
@@ -180,13 +184,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigateHome, articleSlug 
       <SEO
         title={
           selectedPost
-            ? `${selectedPost.metaTitle || selectedPost.title} | Soundabode Blog`
-            : 'Learn Music Production & DJ Tips | Soundabode Blog'
+            ? blogTitle(selectedPost.metaTitle || selectedPost.title)
+            : PAGE_SEO.blog.title
         }
         description={
           selectedPost
             ? selectedPost.metaDescription || selectedPost.excerpt
-            : 'Expert tips and tutorials on music production, DJ performance, and sound engineering from the mentors at Soundabode Pune.'
+            : PAGE_SEO.blog.description
         }
         keywords={selectedPost?.focusKeyword || "Music Production Tips, DJ Tutorials, Ableton Live Guide, Audio Engineering Blog, Soundabode Blog"}
         canonical={

@@ -1,6 +1,30 @@
-# Exclude static hashed assets from SPA rewrite rule so missing JS files return proper 404
-/assets/*  /assets/:splat  404
+# Cloudflare Pages redirects.
+#
+# There is deliberately NO "/* /index.html 200" SPA fallback any more:
+# scripts/prerender.mjs writes a static HTML file for every real route, plus a
+# top-level 404.html, so unknown URLs return a real 404 instead of a copy of the
+# homepage (which Google treated as duplicate "soft 404" pages).
 
-# Cloudflare Pages SPA Client-Side Routing Fallback
-/*         /index.html     200
+# Old and alternate URLs → one canonical URL each (301 = permanent)
+/CMS-Admin                         /cms-admin                 301
+/rekordbox                         /try-now                   301
+/rekordbox-trial                   /try-now                   301
+/dj-console                        /try-now                   301
+/admission/dj                      /admission-dj              301
+/dj-admission                      /admission-dj              301
+/admission/emp                     /admission-emp             301
+/emp-admission                     /admission-emp             301
+/terms-and-conditions              /terms                     301
+/privacy-policy                    /privacy                   301
+/refund-and-cancellation-policy    /refund-policy             301
+/shipping-and-delivery-policy      /shipping-policy           301
+/index.html                        /                          301
 
+# Nested course URLs that Google indexed (e.g. /courses/dj-training/pro-dj-course)
+/courses/dj-training/:slug         /courses/:slug             301
+/courses/music-production/:slug    /courses/:slug             301
+
+# Trailing-slash duplicates (e.g. /contact/ alongside /contact)
+/courses/:slug/                    /courses/:slug             301
+/blog/:slug/                       /blog/:slug                301
+/:page/                            /:page                     301
