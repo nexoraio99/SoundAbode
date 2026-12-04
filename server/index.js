@@ -2893,6 +2893,26 @@ app.delete('/api/attendance/:id', requireAuth, async (req, res) => {
 });
 
 // ─── BLOG POSTS ────────────────────────────────────────────────────────────────
+// Rebuild the static site after posts change, so new posts get real pages and
+// sitemap entries. CF_DEPLOY_HOOK_URL is a Cloudflare Pages deploy hook, set in the
+// Render environment (never committed). Saves within a minute share one build.
+let siteRebuildTimer = null;
+function scheduleSiteRebuild(reason) {
+  const hookUrl = process.env.CF_DEPLOY_HOOK_URL;
+  if (!hookUrl) return;
+  clearTimeout(siteRebuildTimer);
+  siteRebuildTimer = setTimeout(() => {
+    siteRebuildTimer = null;
+    const req = require('https').request(hookUrl, { method: 'POST', timeout: 30000 }, (r) => {
+      r.resume();
+      console.log(`[deploy-hook] site rebuild requested (${reason}): HTTP ${r.statusCode}`);
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', (e) => console.warn('[deploy-hook] failed:', e.message));
+    req.end();
+  }, 60 * 1000);
+}
+
 app.get('/api/posts', async (req, res) => {
   // Public endpoint — blog posts visible to site visitors
   try {
@@ -2914,6 +2934,7 @@ app.post('/api/posts', requireAuth, requireAdmin, async (req, res) => {
         upsert: true,
         new: true,
       });
+      scheduleSiteRebuild(`saved ${post.slug}`);
       return res.status(201).json(post);
     }
     res.status(201).json(postData);
@@ -2928,6 +2949,7 @@ app.delete('/api/posts/:id', requireAuth, requireAdmin, async (req, res) => {
     if (mongoose.connection.readyState === 1) {
       const result = await BlogPostModel.deleteMany(buildDeleteQuery(id));
       console.log(`[DELETE] Deleted ${result.deletedCount} blog post(s) matching ${id}`);
+      if (result.deletedCount) scheduleSiteRebuild(`deleted ${id}`);
     }
     res.json({ success: true, id });
   } catch (err) {
