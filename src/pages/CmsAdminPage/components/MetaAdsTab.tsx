@@ -136,6 +136,35 @@ export const MetaAdsTab: React.FC<MetaAdsTabProps> = ({
     return { total, newCount, contacted, enrolled, convRate };
   }, [metaLeads]);
 
+  // Export every Meta lead as a CSV in Meta's customer-list format
+  const exportLeadsCsv = () => {
+    if (metaLeads.length === 0) {
+      showToast('No leads to export');
+      return;
+    }
+    const toPhone = (raw: string) => {
+      let digits = (raw || '').replace(/[^0-9]/g, '');
+      if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+      if (digits.length === 10) digits = `91${digits}`;
+      return digits;
+    };
+    const cell = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    const rows = metaLeads.map((lead) => {
+      const [fn = '', ...rest] = (lead.name || '').trim().split(/\s+/);
+      return [toPhone(lead.phone), (lead.email || '').trim().toLowerCase(), fn, rest.join(' '), '', 'IN'];
+    });
+    const csv = [['phone', 'email', 'fn', 'ln', 'ct', 'country'], ...rows]
+      .map((r) => r.map(cell).join(','))
+      .join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `meta-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${metaLeads.length} leads`);
+  };
+
   // Clean phone number for WhatsApp URL
   const formatWhatsappLink = (phone: string, name: string, course: string) => {
     const cleaned = phone.replace(/[^0-9]/g, '');
@@ -244,6 +273,20 @@ export const MetaAdsTab: React.FC<MetaAdsTabProps> = ({
                 <line x1="12" y1="8" x2="12.01" y2="8" />
               </svg>
               Setup Guide
+            </button>
+
+            <button
+              id="meta-ads-export-btn"
+              onClick={exportLeadsCsv}
+              className={styles.btnSecondary}
+              title="Download all Meta leads as a CSV"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export Leads
             </button>
 
           </div>
